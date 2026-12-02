@@ -6,6 +6,7 @@ htmlcov/
 *.py[cod]
 .env
 .vscode/
+.DS_Store
 dist/
 build/
 *.egg-info/

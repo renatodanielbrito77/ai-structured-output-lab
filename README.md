@@ -1,12 +1,15 @@
 # AI Structured Output Lab
 
-MVP em Python para transformar um relato livre de incidente em JSON estruturado, usando uma única chamada a um LLM e um contrato validado por Pydantic. A execução padrão usa Ollama localmente via Docker com `qwen2.5:1.5b`; OpenAI permanece disponível como alternativa.
+Exercício de portfólio em Python para demonstrar como transformar um relato livre de incidente em JSON estruturado, usando uma única chamada a um LLM e um contrato validado por Pydantic. A execução padrão usa Ollama localmente via Docker com `qwen2.5:1.5b`; OpenAI permanece disponível como alternativa.
+
+Este repositório não é um produto pronto para uso operacional ou para decisões reais de resposta a incidentes. O objetivo é demonstrar escopo, contrato, integração, validação estrutural, testes e registro explícito de limitações.
 
 ## Escopo
 
 O projeto extrai fatos explicitamente presentes no relato. Informações ausentes ficam como `null` ou listas vazias. O MVP não faz diagnóstico, severidade, recomendação, RAG ou agente.
 
 A proposta aprovada está em [docs/MVP_PROPOSTA.md](docs/MVP_PROPOSTA.md).
+Os resultados da validação real estão em [docs/VALIDACAO_MVP.md](docs/VALIDACAO_MVP.md).
 
 ## Requisitos
 
@@ -29,7 +32,7 @@ Configure as variáveis de ambiente para Ollama:
 cp .env.example .env
 ```
 
-Para usar OpenAI fora do Docker, defina `LLM_PROVIDER=openai` e configure `OPENAI_API_KEY`.
+Para usar OpenAI fora do Docker, defina `LLM_PROVIDER=openai` e configure `OPENAI_API_KEY`. Essa alternativa é opcional e precisa de uma chave válida; a execução de validação registrada neste repositório recebeu `401 Unauthorized`.
 `LLM_TIMEOUT_SECONDS` controla o tempo máximo de espera por chamada e tem padrão de 120 segundos. As imagens Docker são fixadas por digest para evitar mudanças silenciosas de ambiente.
 
 ## Uso
@@ -70,3 +73,17 @@ Erros de arquivo, relato vazio, timeout, indisponibilidade e respostas HTTP do p
 JSON válido não garante extração semanticamente correta. Horários relativos, referências ambíguas e resumos podem exigir revisão humana. Não use este MVP como fonte única para decisões de resposta a incidentes. O Qdrant não é usado neste MVP porque RAG está fora do escopo aprovado.
 
 Não envie dados sensíveis reais sem avaliar previamente os requisitos de privacidade e segurança aplicáveis.
+
+## Backlog para uma próxima versão
+
+A [validação semântica](docs/VALIDACAO_MVP.md) foi executada como exercício controlado. Ela demonstrou que a integração funciona, mas também revelou falhas de não-inferência no modelo pequeno. Esses pontos não são tratados como funcionalidades entregues do MVP:
+
+- impedir normalização de horários para datas ausentes no relato;
+- melhorar a identificação de sintomas explicitamente descritos;
+- registrar ambiguidades de forma consistente;
+- distinguir texto administrativo ou preventivo de um incidente identificável;
+- criar uma avaliação semântica repetível, com casos, expectativas e critérios de aprovação;
+- validar novamente a alternativa OpenAI com uma credencial válida;
+- avaliar modelo, prompt e estratégia de validação antes de qualquer uso fora deste exercício.
+
+Até que esse backlog seja tratado e reavaliado, o projeto deve ser apresentado como uma demonstração técnica/educacional, não como um MVP de utilização real em operações.
