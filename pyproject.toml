@@ -1,0 +1,39 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "incident-structured-output-lab"
+version = "0.1.0"
+description = "MVP para transformar relatos livres de incidentes em JSON estruturado."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "openai>=1.60.0,<2.0.0",
+    "pydantic>=2.10.0,<3.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0,<9.0.0",
+    "pytest-cov>=6.0.0,<7.0.0",
+]
+
+[project.scripts]
+incident-structurer = "incident_structurer.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/incident_structurer"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.coverage.run]
+source = ["incident_structurer"]
+
+[tool.coverage.report]
+exclude_lines = [
+    "if TYPE_CHECKING:",
+    "raise NotImplementedError",
+]
