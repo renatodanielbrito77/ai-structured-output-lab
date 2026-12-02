@@ -1,6 +1,6 @@
 # AI Structured Output Lab
 
-MVP em Python para transformar um relato livre de incidente em JSON estruturado, usando uma única chamada a um LLM e um contrato validado por Pydantic. A execução padrão usa Ollama localmente via Docker; OpenAI permanece disponível como alternativa.
+MVP em Python para transformar um relato livre de incidente em JSON estruturado, usando uma única chamada a um LLM e um contrato validado por Pydantic. A execução padrão usa Ollama localmente via Docker com `qwen2.5:1.5b`; OpenAI permanece disponível como alternativa.
 
 ## Escopo
 
@@ -30,6 +30,7 @@ cp .env.example .env
 ```
 
 Para usar OpenAI fora do Docker, defina `LLM_PROVIDER=openai` e configure `OPENAI_API_KEY`.
+`LLM_TIMEOUT_SECONDS` controla o tempo máximo de espera por chamada e tem padrão de 120 segundos. As imagens Docker são fixadas por digest para evitar mudanças silenciosas de ambiente.
 
 ## Uso
 
@@ -61,6 +62,8 @@ pytest --cov=incident_structurer --cov-report=term-missing
 ```
 
 Eles verificam contrato, campos ausentes, rejeição de campos desconhecidos, prompt de não-inferência e o requisito de uma única chamada ao modelo.
+
+Erros de arquivo, relato vazio, timeout, indisponibilidade e respostas HTTP do provedor são tratados explicitamente pela CLI.
 
 ## Limitações
 

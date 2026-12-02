@@ -25,4 +25,8 @@ def test_ollama_adapter_uses_local_openai_compatible_endpoint(monkeypatch) -> No
     )
 
     assert result == expected
-    assert options == {"api_key": "ollama", "base_url": "http://ollama:11434/v1"}
+    assert options == {
+        "api_key": "ollama",
+        "base_url": "http://ollama:11434/v1",
+        "timeout": 120.0,
+    }

@@ -8,7 +8,13 @@ class OllamaIncidentExtractor(OpenAICompatibleIncidentExtractor):
 
     def __init__(
         self,
-        model: str = "llama3.2:3b",
+        model: str = "qwen2.5:1.5b",
         base_url: str = "http://ollama:11434/v1",
+        timeout: float = 120.0,
     ) -> None:
-        super().__init__(api_key="ollama", model=model, base_url=base_url)
+        super().__init__(
+            api_key="ollama",
+            model=model,
+            base_url=base_url,
+            timeout=timeout,
+        )

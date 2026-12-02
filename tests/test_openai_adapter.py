@@ -18,12 +18,13 @@ def test_openai_adapter_requests_structured_response_once(monkeypatch) -> None:
             )
 
     class FakeClient:
-        def __init__(self, api_key: str):
+        def __init__(self, api_key: str, **kwargs):
             assert api_key == "test-key"
+            assert kwargs["timeout"] == 42.0
             self.chat = SimpleNamespace(completions=FakeCompletions())
 
     monkeypatch.setattr("incident_structurer.compatible_adapter.OpenAI", FakeClient)
-    extractor = OpenAIIncidentExtractor("test-key", model="test-model")
+    extractor = OpenAIIncidentExtractor("test-key", model="test-model", timeout=42.0)
 
     result = extractor([{"role": "user", "content": "Relato"}])
 
