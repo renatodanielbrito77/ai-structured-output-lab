@@ -5,6 +5,7 @@ __pycache__/
 htmlcov/
 *.py[cod]
 .env
+.vscode/
 dist/
 build/
 *.egg-info/

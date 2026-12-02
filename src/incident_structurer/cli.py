@@ -41,7 +41,7 @@ def main() -> int:
         else:
             print(f"Erro: provedor desconhecido: {provider}", file=sys.stderr)
             return 2
-        result = IncidentStructurer(extractor)(report)
+        result = IncidentStructurer(extractor).structure(report)
     except Exception as error:  # CLI boundary: present a concise user-facing error.
         print(f"Erro ao estruturar o relato: {error}", file=sys.stderr)
         return 1
